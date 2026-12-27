@@ -7,7 +7,7 @@ export const site = {
   initials: "TK",
   role: "Software Engineer · AI · Security",
   description:
-    "Taufiqul Abrar Khan — computer science student at Michigan State building AI systems, security tooling, and software people actually understand.",
+    "Taufiqul Abrar Khan, a computer science student at Michigan State building AI systems, security tooling, and software people actually understand.",
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL

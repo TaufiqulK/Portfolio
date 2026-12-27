@@ -32,8 +32,9 @@ const FALLOFF = 0.2;
 const GAP = 0.012;
 const BOUND = 0.5;
 const FOCUS_EASE = 0.085; // how quickly the focus glides after the pointer
-const RETURN_MS = 450; // pause before gliding back to the centre print
-const TOUCH_RETURN_MS = 1800;
+const SENSE_R = 0.5; // pointer sensing stops at the circle inside the ring of text
+const RETURN_DELAY_MS = 90; // tiny grace period so brushing the edge doesn't trigger a return
+const TOUCH_RETURN_MS = 1800; // touch: linger on the chosen print before gliding back
 
 const deg = (d: number, r: number): Vec => ({
   x: Math.cos((d * Math.PI) / 180) * r,
@@ -174,6 +175,10 @@ export function PhotoBubbles({ photos, className }: { photos: BubblePhoto[]; cla
     let frames = 0;
     let timer = 0;
     let touching = false;
+    let inside = false;
+    // When the pointer leaves, the focus travels back to the centre along a
+    // path, as if the cursor were drawn inward across the prints.
+    let glide: { x0: number; y0: number; t0: number; dur: number } | null = null;
 
     const paint = () => {
       for (let i = 0; i < COUNT; i++) {
@@ -198,12 +203,19 @@ export function PhotoBubbles({ photos, className }: { photos: BubblePhoto[]; cla
     };
 
     const tick = () => {
+      if (glide) {
+        const t = Math.min(1, (performance.now() - glide.t0) / glide.dur);
+        const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2; // ease in-out
+        target.x = glide.x0 * (1 - e);
+        target.y = glide.y0 * (1 - e);
+        if (t >= 1) glide = null;
+      }
       const before = sim.pos.flatMap((p) => [p.x, p.y]).concat(sim.r, [bracket.x, bracket.y]);
       if (reduceMotion) settle(target, sim);
       else step(sim, target, FOCUS_EASE);
       paint();
       const after = sim.pos.flatMap((p) => [p.x, p.y]).concat(sim.r, [bracket.x, bracket.y]);
-      const moving = !reduceMotion && before.some((v, i) => Math.abs(v - after[i]) > 1e-4);
+      const moving = !reduceMotion && (glide !== null || before.some((v, i) => Math.abs(v - after[i]) > 1e-4));
       // Safety cap: a settle never needs more than a few hundred frames.
       frame = moving && ++frames < 900 ? requestAnimationFrame(tick) : 0;
     };
@@ -213,11 +225,21 @@ export function PhotoBubbles({ photos, className }: { photos: BubblePhoto[]; cla
     };
 
     const aimAt = (e: PointerEvent) => {
-      window.clearTimeout(timer);
       const rect = root.getBoundingClientRect();
       let x = (e.clientX - rect.left) / rect.width - 0.5;
       let y = (e.clientY - rect.top) / rect.height - 0.5;
       const d = Math.hypot(x, y);
+      if (e.pointerType === "mouse" && d > SENSE_R) {
+        // Outside the circle: behave exactly as if the pointer had left.
+        if (inside) {
+          inside = false;
+          returnHome(RETURN_DELAY_MS);
+        }
+        return;
+      }
+      inside = true;
+      window.clearTimeout(timer);
+      glide = null;
       if (d > 0.36) {
         x *= 0.36 / d;
         y *= 0.36 / d;
@@ -229,8 +251,9 @@ export function PhotoBubbles({ photos, className }: { photos: BubblePhoto[]; cla
     const returnHome = (delay: number) => {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
-        target.x = 0;
-        target.y = 0;
+        const d = Math.hypot(target.x, target.y);
+        if (d < 1e-3) return;
+        glide = { x0: target.x, y0: target.y, t0: performance.now(), dur: 380 + 2000 * d };
         kick();
       }, delay);
     };
@@ -249,17 +272,20 @@ export function PhotoBubbles({ photos, className }: { photos: BubblePhoto[]; cla
       returnHome(TOUCH_RETURN_MS);
     };
     const onLeave = (e: PointerEvent) => {
-      if (e.pointerType === "mouse") returnHome(RETURN_MS);
+      if (e.pointerType !== "mouse" || !inside) return;
+      inside = false;
+      returnHome(RETURN_DELAY_MS);
     };
     const onFocusIn = (e: FocusEvent) => {
       const i = nodes.indexOf(e.target as HTMLDivElement);
       if (i === -1) return;
       window.clearTimeout(timer);
+      glide = null;
       target.x = HOMES[i].x;
       target.y = HOMES[i].y;
       kick();
     };
-    const onFocusOut = () => returnHome(RETURN_MS);
+    const onFocusOut = () => returnHome(RETURN_DELAY_MS);
 
     root.addEventListener("pointermove", onMove);
     root.addEventListener("pointerdown", onDown);

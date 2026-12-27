@@ -8,7 +8,7 @@ export const hero: {
   eyebrow: "Computer Science · Michigan State · AI & Security",
   headline: ["Building secure, intelligent software,", "and the story behind it."],
   lede:
-    "I’m a computer science student at Michigan State building real-time AI and security tools. I care as much about why software matters as how it works — and I’m heading toward business and marketing to close that gap.",
+    "I’m a computer science student at Michigan State building real-time AI and security tools. I care as much about why software matters as how it works, and I’m heading toward business and marketing to close that gap.",
 };
 
 export const pillars: Pillar[] = [
@@ -98,18 +98,18 @@ export const about: {
   businessAngle: string;
 } = {
   intro: [
-    "I grew up in Dhaka, Bangladesh, and came to Michigan State to study computer science. I’ve always been the person who takes things apart to see how they work — now I build them, from real-time AI assistants to network monitoring tools.",
+    "I grew up in Dhaka, Bangladesh, and came to Michigan State to study computer science. I’ve always been the person who takes things apart to see how they work. Now I build them, from real-time AI assistants to network monitoring tools.",
     "In the summer of 2026 I interned in the Security Operations Center at Pubali Bank, triaging SIEM alerts, automating incident response with Python, and researching threats to the bank’s assets. Before that, I spent three summers supporting a finance team that served more than 3,000 employees. Both taught me the same thing: technology only matters when it makes someone’s work easier.",
-    "Outside of code, I’m usually behind a camera. Photography and film trained my eye for composition and story — and convinced me that how something is presented is part of what it is.",
+    "Outside of code, I’m usually behind a camera. Photography and film trained my eye for composition and story, and convinced me that how something is presented is part of what it is.",
   ],
   businessAngle:
-    "Why would an engineer want a master’s in business and marketing? Because products win when they’re understood. I’ve seen good tools go unused because no one explained why they mattered, and simple ones succeed because someone did. I want to be the engineer who can build the system, and then make the case for it — to users, to teams, and to the market.",
+    "Why would an engineer want a master’s in business and marketing? Because products win when they’re understood. I’ve seen good tools go unused because no one explained why they mattered, and simple ones succeed because someone did. I want to be the engineer who can build the system, and then make the case for it: to users, to teams, and to the market.",
 };
 
 export const now: { label: string; value: string }[] = [
   {
     label: "Building",
-    value: "WingMan — adding session memory and a real-time vision layer to a voice-first AI assistant.",
+    value: "WingMan, adding session memory and a real-time vision layer to a voice-first AI assistant.",
   },
   {
     label: "Studying",
@@ -117,7 +117,7 @@ export const now: { label: string; value: string }[] = [
   },
   {
     label: "Shooting",
-    value: "Street and campus photography — learning to say more with fewer frames.",
+    value: "Street and campus photography, learning to say more with fewer frames.",
   },
   {
     label: "Exploring",
@@ -128,5 +128,5 @@ export const now: { label: string; value: string }[] = [
 export const closing: { headline: string; body: string } = {
   headline: "Let’s build something worth explaining.",
   body:
-    "I’m open to internships and collaborations in AI, software engineering, and security — and to conversations with anyone working where technology meets the market. Email is the fastest way to reach me.",
+    "I’m open to internships and collaborations in AI, software engineering, and security, and to conversations with anyone working where technology meets the market. Email is the fastest way to reach me.",
 };

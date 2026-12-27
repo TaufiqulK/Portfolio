@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * no image request) until a real screenshot is added via `project.cover`.
  */
 
-type Pattern = "wave" | "packets" | "type" | "rays" | "hash" | "rings";
+type Pattern = "wave" | "packets" | "type" | "rays" | "hash" | "rings" | "chat";
 
 const PATTERN_BY_SLUG: Record<string, Pattern> = {
   wingman: "wave",
@@ -17,6 +17,7 @@ const PATTERN_BY_SLUG: Record<string, Pattern> = {
   "ray-tracer": "rays",
   "file-integrity-monitor": "hash",
   "music-api": "rings",
+  pigeoncoop: "chat",
 };
 const FALLBACK: Pattern[] = ["wave", "packets", "rings", "hash", "rays", "type"];
 
@@ -98,6 +99,35 @@ function Art({ pattern, slug }: { pattern: Pattern; slug: string }) {
             </text>
           ))}
           <rect x="20" y="112" width="360" height="24" rx="4" fill="none" className="stroke-current" strokeWidth="1.25" />
+        </>
+      );
+    }
+    case "chat": {
+      // Message bubbles; the "sent" ones are ciphertext.
+      const hex = "0123456789abcdef";
+      const rows = [
+        { side: "l", w: 150 },
+        { side: "r", w: 190 },
+        { side: "l", w: 110 },
+        { side: "r", w: 140 },
+        { side: "l", w: 175 },
+      ];
+      return (
+        <>
+          {rows.map((m, i) => {
+            const x = m.side === "l" ? 40 : 360 - m.w;
+            const y = 28 + i * 40;
+            const mine = m.side === "r";
+            const glyphs = Array.from({ length: Math.floor(m.w / 11) }, () => hex[Math.floor(rand() * 16)]).join("");
+            return (
+              <g key={i}>
+                <rect x={x} y={y} width={m.w} height="28" rx="14" className={mine ? "fill-current" : "fill-faint/25"} />
+                <text x={x + 14} y={y + 18.5} fontSize="11" style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.08em" }} className={mine ? "fill-paper" : "fill-faint"}>
+                  {glyphs.slice(0, Math.floor((m.w - 24) / 8))}
+                </text>
+              </g>
+            );
+          })}
         </>
       );
     }

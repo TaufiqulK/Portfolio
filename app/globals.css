@@ -214,7 +214,7 @@
 }
 
 /* ------------------------------------------------------------------ */
-/*  Motion — CSS only, compositor-friendly, and off for reduced motion */
+/*  Motion: CSS only, compositor-friendly, and off for reduced motion  */
 /* ------------------------------------------------------------------ */
 
 @keyframes rise {

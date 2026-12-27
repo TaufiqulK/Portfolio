@@ -77,7 +77,7 @@ export function SiteHeader() {
             href="/"
             onClick={() => setMenuOpen(false)}
             className="flex items-center gap-2.5 rounded-full pr-2 text-ink"
-            aria-label={`${site.name} — home`}
+            aria-label={`${site.name}, home`}
           >
             <Monogram className="size-8" />
             <span className="hidden text-[15px] font-medium tracking-tight sm:inline">

@@ -30,7 +30,7 @@ export type Project = {
   disciplines: Discipline[];
   tech: string[];
   featured?: boolean;
-  metrics: Stat[]; // 0–3 — only real numbers
+  metrics: Stat[]; // 0–3, real numbers only
   links: { source?: string; live?: string };
   cover?: string; // optional /public path; a generated cover is used otherwise
   caseStudy: {

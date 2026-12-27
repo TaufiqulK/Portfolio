@@ -5,7 +5,7 @@ import { ProjectCard } from "@/components/project-card";
 import { DISCIPLINES, DISCIPLINE_ORDER } from "@/lib/disciplines";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = pageMeta("Work", "Projects across AI, security, and software engineering — with the reasoning behind each one.", "/projects");
+export const metadata: Metadata = pageMeta("Work", "Projects across AI, security, and software engineering, with the reasoning behind each one.", "/projects");
 
 export default function ProjectsPage() {
   const used = DISCIPLINE_ORDER.filter((d) => projects.some((p) => p.disciplines.includes(d)));
