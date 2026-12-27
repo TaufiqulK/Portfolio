@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# windows / editors
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# local Claude Code settings
+.claude/settings.local.json
+
+# source résumés (contain a phone number); the site serves public/resume.pdf
+/*.pdf

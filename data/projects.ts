@@ -1,0 +1,223 @@
+import type { Project } from "./types";
+
+export const projects: Project[] = [
+  // TODO: confirm role (solo build or team)
+  {
+    slug: "wingman",
+    title: "WingMan",
+    tagline: "A real-time AI assistant that can listen, see, and answer.",
+    summary:
+      "A multimodal voice and vision assistant built on a custom speech-to-text → LLM → text-to-speech pipeline, with about two seconds of end-to-end latency.",
+    period: "Dec 2025 – Present",
+    year: 2025,
+    status: "In progress",
+    role: "Creator & engineer",
+    disciplines: ["ai", "engineering"],
+    tech: ["Python", "WebRTC", "Computer vision", "Speech-to-text", "LLMs", "Text-to-speech"],
+    featured: true,
+    metrics: [
+      { value: "~2s", label: "end-to-end voice latency" },
+      { value: "30 FPS", label: "vision layer target" },
+    ],
+    links: { source: "https://github.com/TaufiqulK/WingMan" },
+    caseStudy: {
+      problem:
+        "Most voice assistants feel like walkie-talkies: you speak, you wait, and the answer arrives after the moment has passed. Most are also blind — they can’t see what you’re looking at. WingMan asks a simple question: what does an assistant feel like when it can hear, see, and respond fast enough to keep a conversation natural?",
+      approach: [
+        "Built a custom STT → LLM → TTS pipeline instead of an all-in-one API, so every stage can be measured, swapped, and tuned on its own.",
+        "Treated latency as a budget split across stages — transcription, reasoning, and synthesis — rather than a single number to hope for.",
+        "Used WebRTC for low-overhead, real-time media transport between the client and the pipeline.",
+        "Designing session-based context management, so the assistant remembers the thread of a conversation without dragging unbounded history into every request.",
+        "Designing a computer vision layer that targets 30 FPS, so visual context can inform answers without stalling the voice loop.",
+      ],
+      outcome:
+        "The voice pipeline runs end to end in roughly two seconds — fast enough that talking to it feels like a conversation, not a form submission. Session memory and the vision layer are in active development.",
+      learnings: [
+        "Latency is felt, not read. Every stage of a pipeline is part of the user experience.",
+        "Owning each stage makes tradeoffs visible that a single black-box API would hide.",
+        "Multimodal systems are coordination problems: the hard part is keeping audio, vision, and context in step.",
+      ],
+      next: [
+        "Ship session-based context management.",
+        "Bring the vision layer into live conversations.",
+        "Profile each pipeline stage and cut remaining latency.",
+      ],
+    },
+  },
+
+  // TODO: confirm role (solo build or team); add repo link if public
+  {
+    slug: "network-traffic-analyzer",
+    title: "Network Traffic Analyzer",
+    tagline: "Live packet capture that turns network noise into signal.",
+    summary:
+      "A Python packet sniffer that watches live traffic and flags suspicious patterns — port scans, unusual connections — through a configurable rules engine.",
+    period: "Feb 2026 – Present",
+    year: 2026,
+    status: "In progress",
+    role: "Creator & engineer",
+    disciplines: ["security", "engineering"],
+    tech: ["Python", "Scapy", "SQLite", "Wireshark"],
+    featured: true,
+    metrics: [],
+    links: {},
+    caseStudy: {
+      problem:
+        "Almost everything that matters on a network shows up in its traffic, but a raw packet capture is noise until someone turns it into signal. Enterprise SOCs have heavyweight tools for this; most small networks and learners don’t. This project is a lightweight analyzer that watches live traffic and surfaces the patterns an analyst would actually act on.",
+      approach: [
+        "Captures live traffic with a Python sniffer built on Scapy, parsing packets into structured events.",
+        "Evaluates events against a configurable rules engine, so detections like port scans and unusual connections are defined as rules — not hard-coded logic.",
+        "Logs flagged activity to SQLite, keeping a queryable history for review and investigation.",
+        "Surfaces what’s happening through a CLI dashboard, built for at-a-glance monitoring from a terminal.",
+        "Uses Wireshark as a reference point to verify what the sniffer sees.",
+      ],
+      outcome:
+        "The project is in active development. Separating capture, rules, storage, and display into distinct stages keeps each piece testable and makes new detections cheap to add.",
+      learnings: [
+        "Detection is mostly noise reduction: a rule that fires constantly is a rule nobody reads.",
+        "Triaging real alerts in a bank SOC changed how I think about tool output — analysts need context, not just a flag.",
+        "Making rules configurable turns a script into a tool other people can adapt.",
+      ],
+      next: [
+        "Expand the rule library beyond scans and unusual connections.",
+        "Test detections against recorded captures.",
+        "Add alert export for use alongside other tooling.",
+      ],
+    },
+  },
+
+  {
+    slug: "portfolio",
+    title: "This Portfolio",
+    tagline: "A personal brand, built like a product.",
+    summary:
+      "A fast, low-JavaScript Next.js 16 site designed as a positioning exercise: one clear message, editorial typography, and a strict performance budget.",
+    period: "Dec 2026",
+    year: 2026,
+    status: "Shipped",
+    role: "Designer, writer & engineer",
+    disciplines: ["engineering", "business", "visual"],
+    tech: ["Next.js 16", "React", "TypeScript", "CSS"],
+    featured: true,
+    metrics: [],
+    links: {},
+    caseStudy: {
+      problem:
+        "A portfolio is a product with one job: help the right person understand who you are, quickly. Most student portfolios read like a resume pasted into a template. I wanted this one to make a clear argument — and to load fast on any device while doing it.",
+      approach: [
+        "Started with positioning, not pixels: one sentence about where engineering, security, and storytelling meet, and every section had to support it.",
+        "Chose an editorial type system — a serif for voice, a sans for clarity, mono for detail — to feel considered without feeling decorative.",
+        "Set a performance budget up front: static rendering, minimal client-side JavaScript, and no heavy animation libraries, so the site stays fast on low-power phones.",
+        "Separated content from components with a typed data schema, so copy can change without touching layout code.",
+        "Designed mobile-first, with accessible contrast, semantic structure, and respect for reduced-motion preferences.",
+      ],
+      outcome:
+        "A content-driven site that works the same on a phone as on a desktop, and that I can update in minutes. It doubles as the clearest statement of how I like to work.",
+      learnings: [
+        "Writing the headline was harder than writing the code.",
+        "Constraints — a performance budget, a limited palette — make design decisions faster, not slower.",
+        "Treating yourself as the product is a useful marketing exercise: you have to decide what to leave out.",
+      ],
+    },
+  },
+
+  // TODO: confirm details (language, features, links)
+  {
+    slug: "ray-tracer",
+    title: "Recursive Ray Tracer",
+    tagline: "Photorealistic images from first principles.",
+    summary:
+      "A ray tracer that renders 3D scenes by simulating light — recursive reflections, refraction, and shadows — built from the math up.",
+    period: "2025",
+    year: 2025,
+    status: "Shipped",
+    role: "Builder",
+    disciplines: ["engineering", "visual"],
+    tech: ["C++", "Linear algebra", "Computer graphics"],
+    metrics: [],
+    links: {},
+    caseStudy: {
+      problem:
+        "Rendering engines are usually black boxes. Building a ray tracer from scratch is the most direct way to understand how light, geometry, and math turn into an image — and it sits right where my interest in engineering meets my interest in photography.",
+      approach: [
+        "Cast rays from a virtual camera through each pixel and computed intersections with scene geometry.",
+        "Shaded surfaces with a lighting model that accounts for ambient, diffuse, and specular light, plus shadow rays to test occlusion.",
+        "Traced reflected and refracted rays recursively, with a depth limit to keep rendering bounded.",
+        "Kept vector math, geometry, and materials in separate modules so new shapes and materials could be added cleanly.",
+      ],
+      outcome:
+        "A working renderer that produces images with reflections, refraction, and shadows from a scene description — and a much better intuition for how light behaves in a frame.",
+      learnings: [
+        "Recursion is elegant until it isn’t: bounding depth matters for both correctness and performance.",
+        "Small numerical errors become visible artifacts. Precision is a visual problem, not just a math one.",
+        "Understanding light computationally made me a more deliberate photographer.",
+      ],
+    },
+  },
+
+  // TODO: confirm details (language, hashing algorithm, monitoring mode, links)
+  {
+    slug: "file-integrity-monitor",
+    title: "File Integrity Monitor",
+    tagline: "Know the moment a file changes — and what changed.",
+    summary:
+      "A security tool that baselines files with cryptographic hashes and flags anything added, modified, or deleted.",
+    period: "2025",
+    year: 2025,
+    status: "Shipped",
+    role: "Builder",
+    disciplines: ["security", "engineering"],
+    tech: ["Python", "Cryptographic hashing"],
+    metrics: [],
+    links: {},
+    caseStudy: {
+      problem:
+        "Unauthorized changes to files are often the first sign of compromise — a modified config, a swapped binary, a new script where none should be. File integrity monitoring is a core control in real security programs, and I wanted to understand it by building one.",
+      approach: [
+        "Built a baseline by hashing every file in a monitored directory and storing the results.",
+        "Re-scanned and compared current hashes against the baseline to detect files that were added, modified, or deleted.",
+        "Reported changes in a clear, readable format so an operator can see what changed at a glance.",
+        "Kept the baseline separate from the scan logic so a trusted state can be re-established deliberately.",
+      ],
+      outcome:
+        "A working monitor that turns silent file changes into visible, reviewable events — a small version of a control that security teams rely on.",
+      learnings: [
+        "Hashing makes integrity cheap to verify, but the baseline is only as trustworthy as the moment it was taken.",
+        "Good security tools are mostly good reporting: detection is useless if no one reads the output.",
+      ],
+    },
+  },
+
+  // TODO: confirm details (endpoints, data model, links)
+  {
+    slug: "music-api",
+    title: "Music API",
+    tagline: "A clean REST API for a music catalog.",
+    summary:
+      "A Flask and SQLite back end that models a music catalog and exposes it through a predictable REST interface.",
+    period: "2025",
+    year: 2025,
+    status: "Shipped",
+    role: "Builder",
+    disciplines: ["engineering"],
+    tech: ["Python", "Flask", "SQLite", "REST"],
+    metrics: [],
+    links: {},
+    caseStudy: {
+      problem:
+        "Every product eventually needs a back end that other software can trust. A music catalog is a compact way to practice the fundamentals: relational data modeling, clean endpoints, and predictable behavior when requests go wrong.",
+      approach: [
+        "Modeled the catalog relationally in SQLite, with tables for entities like artists, albums, and tracks.",
+        "Exposed resources through RESTful Flask routes with consistent URLs, methods, and JSON responses.",
+        "Validated input and returned clear status codes and error messages instead of failing silently.",
+        "Used parameterized queries to keep the database safe from injection.",
+      ],
+      outcome:
+        "A small, well-structured API that’s easy to read, extend, and call from any client.",
+      learnings: [
+        "An API is a user interface for developers — consistency is the feature.",
+        "Getting the data model right early makes every endpoint simpler.",
+      ],
+    },
+  },
+];
