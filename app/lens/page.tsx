@@ -22,7 +22,7 @@ export default function LensPage() {
             key={shot.src ?? i}
             shot={shot}
             index={i}
-            eager={i < 3}
+            eager
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="mb-10 break-inside-avoid"
           />

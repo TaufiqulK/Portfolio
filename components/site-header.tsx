@@ -72,7 +72,7 @@ export function SiteHeader() {
       className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4"
     >
       <div className="container-page">
-        <div className="flex h-14 items-center justify-between gap-2 rounded-full border border-line bg-paper/90 pl-2.5 pr-2 shadow-[0_10px_30px_-18px_rgb(0_0_0/0.25)] backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-paper">
+        <div className="flex h-14 items-center justify-between gap-2 rounded-full border border-line bg-paper/95 pl-2.5 pr-2 shadow-[0_10px_30px_-18px_rgb(0_0_0/0.25)] backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-paper">
           <Link
             href="/"
             onClick={() => setMenuOpen(false)}
