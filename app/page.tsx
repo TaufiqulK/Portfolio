@@ -31,7 +31,7 @@ export default function Home() {
               <span className="live-dot inline-block size-2 rounded-full bg-accent" />
               {site.availability.label}
             </p>
-            <p className="enter mt-8 text-xl text-muted sm:text-2xl" style={{ "--i": 1 } as React.CSSProperties}>
+            <p className="enter mt-8 text-2xl text-muted sm:text-[1.75rem]" style={{ "--i": 1 } as React.CSSProperties}>
               Hi, I’m {site.firstName}.
             </p>
             <h1
