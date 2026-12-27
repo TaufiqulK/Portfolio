@@ -33,7 +33,6 @@ const GAP = 0.012;
 const BOUND = 0.5;
 const FOCUS_EASE = 0.085; // how quickly the focus glides after the pointer
 const SENSE_R = 0.5; // pointer sensing stops at the circle inside the ring of text
-const RETURN_DELAY_MS = 90; // tiny grace period so brushing the edge doesn't trigger a return
 const TOUCH_RETURN_MS = 1800; // touch: linger on the chosen print before gliding back
 
 const deg = (d: number, r: number): Vec => ({
@@ -233,7 +232,7 @@ export function PhotoBubbles({ photos, className }: { photos: BubblePhoto[]; cla
         // Outside the circle: behave exactly as if the pointer had left.
         if (inside) {
           inside = false;
-          returnHome(RETURN_DELAY_MS);
+          glideHome();
         }
         return;
       }
@@ -248,14 +247,16 @@ export function PhotoBubbles({ photos, className }: { photos: BubblePhoto[]; cla
       target.y = y;
       kick();
     };
+    const glideHome = () => {
+      window.clearTimeout(timer);
+      const d = Math.hypot(target.x, target.y);
+      if (d < 1e-3) return;
+      glide = { x0: target.x, y0: target.y, t0: performance.now(), dur: 380 + 2000 * d };
+      kick();
+    };
     const returnHome = (delay: number) => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        const d = Math.hypot(target.x, target.y);
-        if (d < 1e-3) return;
-        glide = { x0: target.x, y0: target.y, t0: performance.now(), dur: 380 + 2000 * d };
-        kick();
-      }, delay);
+      timer = window.setTimeout(glideHome, delay);
     };
 
     const onMove = (e: PointerEvent) => {
@@ -274,7 +275,7 @@ export function PhotoBubbles({ photos, className }: { photos: BubblePhoto[]; cla
     const onLeave = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" || !inside) return;
       inside = false;
-      returnHome(RETURN_DELAY_MS);
+      glideHome();
     };
     const onFocusIn = (e: FocusEvent) => {
       const i = nodes.indexOf(e.target as HTMLDivElement);
@@ -285,7 +286,7 @@ export function PhotoBubbles({ photos, className }: { photos: BubblePhoto[]; cla
       target.y = HOMES[i].y;
       kick();
     };
-    const onFocusOut = () => returnHome(RETURN_DELAY_MS);
+    const onFocusOut = () => glideHome();
 
     root.addEventListener("pointermove", onMove);
     root.addEventListener("pointerdown", onDown);
