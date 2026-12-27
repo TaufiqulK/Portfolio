@@ -149,12 +149,15 @@ export function ProjectCover({
   className,
   priority,
   sizes = "(max-width: 768px) 100vw, 50vw",
+  fit = "slice",
 }: {
   project: Project;
   index?: number;
   className?: string;
   priority?: boolean;
   sizes?: string;
+  /** "meet" keeps the whole artwork visible in very wide frames. */
+  fit?: "slice" | "meet";
 }) {
   const primary = DISCIPLINES[project.disciplines[0] ?? "engineering"];
   const pattern = PATTERN_BY_SLUG[project.slug] ?? FALLBACK[index % FALLBACK.length];
@@ -171,7 +174,7 @@ export function ProjectCover({
           className="object-cover"
         />
       ) : (
-        <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden className="absolute inset-0 size-full">
+        <svg viewBox="0 0 400 250" preserveAspectRatio={`xMidYMid ${fit}`} aria-hidden className="absolute inset-0 size-full">
           <Art pattern={pattern} slug={project.slug} />
         </svg>
       )}

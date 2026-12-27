@@ -76,7 +76,7 @@ export default async function CaseStudy({ params }: PageProps<"/projects/[slug]"
       </header>
 
       <ViewTransition name={`cover-${project.slug}`} share="morph">
-        <ProjectCover project={project} index={index} priority sizes="(max-width: 1200px) 100vw, 1100px" className="mt-12 aspect-[16/9] sm:aspect-[21/9]" />
+        <ProjectCover project={project} index={index} priority sizes="(max-width: 1200px) 100vw, 1100px" fit="meet" className="mt-12 aspect-[16/9] sm:aspect-[21/9]" />
       </ViewTransition>
 
       <dl className="mt-10 grid grid-cols-2 gap-6 border-b border-line pb-10 md:grid-cols-4">

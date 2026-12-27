@@ -355,6 +355,7 @@ export function PhotoBubbles({ photos, className }: { photos: BubblePhoto[]; cla
                   fill
                   sizes="(max-width: 640px) 45vw, 260px"
                   preload={i === 0}
+                  loading="eager"
                   draggable={false}
                   className="pointer-events-none object-cover grayscale-[90%] contrast-[1.05] transition-[filter] duration-700 group-data-[focus=true]:grayscale-0 group-data-[focus=true]:contrast-100"
                 />

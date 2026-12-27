@@ -26,7 +26,7 @@ export function ProjectCard({
       transitionTypes={["nav-forward"]}
       data-disciplines={project.disciplines.join(" ")}
       className={cn(
-        "group grid gap-5 rounded-md outline-offset-8",
+        "group grid content-start gap-5 rounded-md outline-offset-8",
         lg && "md:grid-cols-[1.35fr_1fr] md:items-center md:gap-10",
         className,
       )}
