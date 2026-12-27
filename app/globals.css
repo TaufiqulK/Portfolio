@@ -173,6 +173,106 @@
   }
 }
 
+/* ------------------------------------------------------------------ */
+/*  Viewfinder focus: the site's one interaction motif. Four corner      */
+/*  ticks close in on whatever you point at, like autofocus locking on.  */
+/* ------------------------------------------------------------------ */
+
+.brackets,
+.af::after {
+  --af-c: var(--accent);
+  --af-l: 7px;
+  --af-w: 1.5px;
+  background:
+    linear-gradient(var(--af-c) 0 0) top left / var(--af-l) var(--af-w),
+    linear-gradient(var(--af-c) 0 0) top left / var(--af-w) var(--af-l),
+    linear-gradient(var(--af-c) 0 0) top right / var(--af-l) var(--af-w),
+    linear-gradient(var(--af-c) 0 0) top right / var(--af-w) var(--af-l),
+    linear-gradient(var(--af-c) 0 0) bottom left / var(--af-l) var(--af-w),
+    linear-gradient(var(--af-c) 0 0) bottom left / var(--af-w) var(--af-l),
+    linear-gradient(var(--af-c) 0 0) bottom right / var(--af-l) var(--af-w),
+    linear-gradient(var(--af-c) 0 0) bottom right / var(--af-w) var(--af-l);
+  background-repeat: no-repeat;
+}
+
+.af {
+  position: relative;
+  --af-gap: 5px;
+}
+.af::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--af-gap) * -1 - 7px);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.18s ease,
+    inset 0.42s var(--ease-out-soft);
+}
+.af:focus-visible {
+  outline: none;
+}
+.af:focus-visible::after,
+.af:has(input:checked)::after,
+.af:has(input:focus-visible)::after,
+.af[aria-current="page"]::after,
+:where(.af-group):focus-visible .af::after {
+  opacity: 1;
+  inset: calc(var(--af-gap) * -1);
+}
+@media (hover: hover) {
+  .af:hover::after,
+  :where(.af-group):hover .af::after {
+    opacity: 1;
+    inset: calc(var(--af-gap) * -1);
+  }
+}
+:where(.af-group):focus-visible {
+  outline: none;
+}
+/* Big frames (project covers) get bigger ticks. */
+.af-lg {
+  --af-gap: 9px;
+}
+.af-lg::after {
+  --af-l: 16px;
+  --af-w: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .af::after {
+    transition: opacity 0.15s ease;
+  }
+}
+
+/* Press: a small, dry shutter click. */
+.press {
+  transition:
+    transform 0.12s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Hand-ruled underline for quiet text links: drawn left to right. */
+.ruled {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition:
+    background-size 0.45s var(--ease-out-soft),
+    color 0.25s ease;
+}
+.ruled:hover,
+.ruled:focus-visible,
+:where(.group):hover .ruled {
+  background-size: 100% 1px;
+}
+
 @utility hairline {
   border-color: var(--line);
 }
@@ -343,14 +443,10 @@ html:has(dialog.palette[open]) {
 }
 
 .filter-chip:has(input:checked) {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+  color: var(--ink);
+  font-style: italic;
 }
-.filter-chip:has(input:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
+
 
 /* Native <dialog> for the command palette */
 dialog.palette::backdrop {

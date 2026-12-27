@@ -133,18 +133,18 @@ export default async function CaseStudy({ params }: PageProps<"/projects/[slug]"
         )}
       </div>
 
-      <nav aria-label="More projects" className="mt-24 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
-        <Link href={`/projects/${prev.slug}`} transitionTypes={["nav-back"]} className="group bg-paper p-7 transition-colors hover:bg-surface">
+      <nav aria-label="More projects" className="mt-24 grid gap-10 border-t border-line pt-10 sm:grid-cols-2">
+        <Link href={`/projects/${prev.slug}`} transitionTypes={["nav-back"]} className="group">
           <p className="eyebrow flex items-center gap-2">
             <ArrowLeft className="size-3 transition-transform group-hover:-translate-x-0.5" /> Previous
           </p>
-          <p className="display mt-3 text-3xl">{prev.title}</p>
+          <p className="display mt-3 text-3xl"><span className="ruled">{prev.title}</span></p>
         </Link>
-        <Link href={`/projects/${next.slug}`} transitionTypes={["nav-forward"]} className="group bg-paper p-7 text-right transition-colors hover:bg-surface">
+        <Link href={`/projects/${next.slug}`} transitionTypes={["nav-forward"]} className="group text-right">
           <p className="eyebrow flex items-center justify-end gap-2">
             Next <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
           </p>
-          <p className="display mt-3 text-3xl">{next.title}</p>
+          <p className="display mt-3 text-3xl"><span className="ruled">{next.title}</span></p>
         </Link>
       </nav>
     </article>

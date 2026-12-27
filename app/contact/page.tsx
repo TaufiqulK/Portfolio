@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
-import { ArrowUpRight, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import { site } from "@/data/site";
 import { CopyButton } from "@/components/copy-button";
 import { LocalTime } from "@/components/local-time";
@@ -60,9 +60,7 @@ export default function ContactPage() {
                 {it.title}
               </h2>
               <p className="max-w-md leading-relaxed text-muted">{it.body}</p>
-              <span className="inline-flex items-center gap-1.5 text-sm text-ink group-hover:text-accent">
-                Start an email <ArrowUpRight className="size-3.5" />
-              </span>
+              <span className="ruled w-fit font-serif text-lg italic text-ink">Start an email</span>
             </a>
           </li>
         ))}

@@ -129,6 +129,39 @@ export const projects: Project[] = [
   },
 
   {
+    slug: "devoid-games",
+    title: "Devoid Games",
+    tagline: "Party games for the room you’re in, with a scoreboard everyone shares.",
+    summary:
+      "A multiplayer challenge game built in 20 hours at SpartaHack X: players pick a name, take on challenges, and watch one live scoreboard update for everyone, under a hand-built Three.js night sky.",
+    period: "Jan – Feb 2025",
+    year: 2025,
+    status: "Shipped",
+    role: "Front-end developer, hackathon team",
+    disciplines: ["engineering", "visual"],
+    tech: ["React", "Vite", "Three.js", "Firebase Firestore", "CSS"],
+    metrics: [{ value: "20 hrs", label: "from idea to deployed build" }],
+    links: { source: "https://github.com/TaufiqulK/DevoidGames", live: "https://devoid-games.vercel.app" },
+    caseStudy: {
+      problem:
+        "Starting a game with friends in real life usually means someone on scorekeeping duty, a notes app, and arguments about who was winning. We wanted the opposite: open a link, type a name, and play. SpartaHack X’s theme was constellations, so the brief we set ourselves was a party game that tracks itself and looks like a night sky.",
+      approach: [
+        "Built the front end in React and Vite so the team could work on separate pages at once without stepping on each other.",
+        "Used Firebase Firestore listeners so every player’s score and the shared challenge list update live on every screen, with no refresh and no accounts: a unique username is enough.",
+        "Drew the backdrop in Three.js: a procedural starfield and constellation lines with custom shaders, kept behind a clean, readable interface.",
+        "Owned the About page and much of the responsive layout, so the game works on the phones people actually have at a party.",
+      ],
+      outcome:
+        "We shipped a working first game, Taurus Trails, deployed on Vercel before the deadline. Players join the same session, draw challenges, and score points that everyone sees update in real time.",
+      learnings: [
+        "In a 20-hour build, scope is the design decision. One game that works beats three that almost do.",
+        "Real-time sync is what makes it feel multiplayer. Without it, it’s just a shared form.",
+        "Splitting work by page and agreeing on shared styles early is what kept everyone merging cleanly against the clock.",
+      ],
+    },
+  },
+
+  {
     slug: "portfolio",
     title: "This Portfolio",
     tagline: "A personal brand, built like a product.",

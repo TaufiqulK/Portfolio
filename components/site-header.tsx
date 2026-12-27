@@ -27,7 +27,8 @@ function placePill(pill: HTMLElement | null, el: Element | null | undefined, ani
   pill.style.transition = animate ? "" : "none";
   pill.style.opacity = "1";
   pill.style.width = `${el.offsetWidth}px`;
-  pill.style.transform = `translateX(${el.offsetLeft}px)`;
+  pill.style.height = `${el.offsetHeight}px`;
+  pill.style.transform = `translate(${el.offsetLeft}px, ${el.offsetTop}px)`;
 }
 
 export function SiteHeader() {
@@ -69,18 +70,18 @@ export function SiteHeader() {
   return (
     <header
       style={{ viewTransitionName: "site-header" }}
-      className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4"
+      className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/90 pt-1 backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-paper"
     >
       <div className="container-page">
-        <div className="flex h-14 items-center justify-between gap-2 rounded-full border border-line bg-paper/95 pl-2.5 pr-2 shadow-[0_10px_30px_-18px_rgb(0_0_0/0.25)] backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-paper">
+        <div className="flex h-14 items-center justify-between gap-2">
           <Link
             href="/"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center gap-2.5 rounded-full pr-2 text-ink"
+            className="af press -ml-1 flex items-center gap-2.5 px-1 py-1 pr-2 text-ink"
             aria-label={`${site.name}, home`}
           >
             <Monogram className="size-8" />
-            <span className="hidden text-[15px] font-medium tracking-tight sm:inline">
+            <span className="hidden font-serif text-lg tracking-tight sm:inline">
               {site.firstName}
             </span>
           </Link>
@@ -94,7 +95,7 @@ export function SiteHeader() {
               <span
                 ref={pillRef}
                 aria-hidden
-                className="absolute left-0 top-0 h-full rounded-full bg-sunken opacity-0 ring-1 ring-line transition-[transform,width,opacity] duration-300 ease-out-soft"
+                className="brackets pointer-events-none absolute left-0 top-0 opacity-0 transition-[transform,width,height,opacity] duration-500 ease-out-soft"
               />
               {nav.map((item) => {
                 const active = isActive(pathname, item.href);
@@ -107,8 +108,8 @@ export function SiteHeader() {
                     onFocus={(e) => moveTo(e.currentTarget)}
                     onBlur={() => moveToActive()}
                     className={cn(
-                      "relative z-10 rounded-full px-4 py-2 text-sm transition-colors",
-                      active ? "text-ink" : "text-muted hover:text-ink",
+                      "relative z-10 px-3.5 py-1.5 text-sm transition-colors focus-visible:outline-none",
+                      active ? "text-ink" : "text-muted hover:text-ink focus-visible:text-ink",
                     )}
                   >
                     {item.label}
@@ -123,17 +124,17 @@ export function SiteHeader() {
               type="button"
               onClick={openCommandPalette}
               aria-label="Open command palette"
-              className="inline-flex h-10 items-center gap-2 rounded-full px-2.5 text-muted transition-colors hover:bg-sunken hover:text-ink"
+              className="af press inline-flex h-10 items-center gap-2 px-2.5 text-muted hover:text-ink"
             >
               <Search className="size-[18px]" strokeWidth={1.75} />
-              <kbd className="hidden rounded border border-line px-1.5 py-px font-mono text-[11px] [@media(hover:hover)]:lg:inline">
+              <kbd className="hidden rounded-[2px] border border-line px-1.5 py-px font-mono text-[11px] [@media(hover:hover)]:lg:inline">
                 /
               </kbd>
             </button>
             <ThemeToggle />
             <button
               type="button"
-              className="inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-sunken hover:text-ink md:hidden"
+              className="af press inline-flex size-10 items-center justify-center text-muted hover:text-ink md:hidden"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -148,7 +149,7 @@ export function SiteHeader() {
           <nav
             id="mobile-menu"
             aria-label="Mobile"
-            className="enter mt-2 overflow-hidden rounded-3xl border border-line bg-surface p-2 shadow-[0_20px_40px_-20px_rgb(0_0_0/0.3)] md:hidden"
+            className="enter -mx-1 border-t border-line pb-4 pt-2 md:hidden"
           >
             {nav.map((item) => {
               const active = isActive(pathname, item.href);
@@ -159,11 +160,12 @@ export function SiteHeader() {
                   onClick={() => setMenuOpen(false)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "block rounded-2xl px-4 py-3.5",
-                    active ? "bg-sunken text-ink" : "text-muted",
+                    "flex items-baseline justify-between border-b border-line/70 px-1 py-3.5 last:border-b-0",
+                    active ? "text-ink" : "text-muted",
                   )}
                 >
-                  <span className="display text-2xl">{item.label}</span>
+                  <span className={cn("display text-3xl", active && "italic")}>{item.label}</span>
+                  {active && <span className="text-xs text-accent">you are here</span>}
                 </Link>
               );
             })}

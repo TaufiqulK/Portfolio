@@ -23,18 +23,22 @@ export default function ProjectsPage() {
         </p>
       </header>
 
-      <fieldset className="enter mb-14 flex flex-wrap gap-2 border-y border-line py-5" style={{ "--i": 3 } as React.CSSProperties}>
+      <fieldset className="enter mb-14 flex flex-wrap items-baseline gap-x-7 gap-y-3 border-y border-line px-1 py-5" style={{ "--i": 3 } as React.CSSProperties}>
         <legend className="sr-only">Filter by discipline</legend>
-        {[{ id: "all", label: "Everything" }, ...used.map((d) => ({ id: d, label: DISCIPLINES[d].short }))].map((f) => (
+        {[
+          { id: "all", label: "Everything", count: projects.length },
+          ...used.map((d) => ({ id: d, label: DISCIPLINES[d].short, count: projects.filter((p) => p.disciplines.includes(d)).length })),
+        ].map((f) => (
           <label
             key={f.id}
-            className="filter-chip inline-flex cursor-pointer items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors hover:border-ink hover:text-ink"
+            className="filter-chip af press inline-flex cursor-pointer items-center gap-2 px-1.5 py-1 font-serif text-xl text-faint hover:text-ink"
           >
             <input type="radio" name="discipline" id={`filter-${f.id}`} defaultChecked={f.id === "all"} className="sr-only" />
             {f.id !== "all" && (
-              <span className={cn("inline-block size-1.5 rounded-full", DISCIPLINES[f.id as keyof typeof DISCIPLINES].bg)} />
+              <span aria-hidden className={cn("inline-block size-1.5 rounded-full", DISCIPLINES[f.id as keyof typeof DISCIPLINES].bg)} />
             )}
             {f.label}
+            <sup className="-ml-1 font-sans text-[0.6rem] not-italic tabular-nums text-faint">{f.count}</sup>
           </label>
         ))}
       </fieldset>

@@ -117,7 +117,7 @@ export function CommandPalette({ items, email }: { items: PaletteItem[]; email: 
     <dialog
       ref={dialogRef}
       aria-label="Command palette"
-      className="palette m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line bg-surface p-0 text-ink shadow-[0_30px_80px_-20px_rgb(0_0_0/0.35)]"
+      className="palette m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] overflow-hidden rounded-[4px] border border-line bg-surface p-0 text-ink shadow-[0_30px_80px_-20px_rgb(0_0_0/0.35)]"
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
       }}
@@ -154,7 +154,7 @@ export function CommandPalette({ items, email }: { items: PaletteItem[]; email: 
           spellCheck={false}
           className="h-14 w-full bg-transparent text-[15px] outline-none placeholder:text-faint"
         />
-        <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[11px] text-faint">Esc</kbd>
+        <kbd className="rounded-[2px] border border-line px-1.5 py-0.5 font-mono text-[11px] text-faint">Esc</kbd>
       </div>
 
       {results.length === 0 && (
@@ -183,7 +183,7 @@ export function CommandPalette({ items, email }: { items: PaletteItem[]; email: 
                 onMouseMove={() => i !== active && setActive(i)}
                 onClick={() => run(item)}
                 className={cn(
-                  "flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-[15px]",
+                  "flex cursor-pointer items-center justify-between gap-3 rounded-[2px] px-3 py-2.5 text-[15px]",
                   i === active ? "bg-sunken text-ink shadow-[inset_2px_0_0_var(--accent)]" : "text-muted",
                 )}
               >

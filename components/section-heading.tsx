@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { btn } from "@/lib/ui";
 
 export function SectionHeading({
@@ -18,9 +17,8 @@ export function SectionHeading({
         {intro && <p className="mt-4 max-w-xl leading-relaxed text-muted">{intro}</p>}
       </div>
       {action && (
-        <Link href={action.href} className={`${btn.quiet} group self-end`}>
+        <Link href={action.href} className={`${btn.quiet} self-end font-serif text-lg italic text-ink`}>
           {action.label}
-          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
         </Link>
       )}
     </div>

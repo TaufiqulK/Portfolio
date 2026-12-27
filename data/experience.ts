@@ -64,8 +64,9 @@ export const experience: Role[] = [
     type: "leadership",
     bullets: [
       "Competed in MSU’s flagship 36-hour hackathon, taking an idea from concept to working build under a hard deadline.",
+      "Built Devoid Games with a small team: a real-time multiplayer party game in React, Firebase, and Three.js, deployed before the deadline.",
     ],
-    tags: ["Hackathon", "Rapid prototyping"],
+    tags: ["Hackathon", "Rapid prototyping", "React", "Firebase"],
   },
 ];
 

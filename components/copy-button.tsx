@@ -32,7 +32,7 @@ export function CopyButton({
       type="button"
       onClick={copy}
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-muted transition-colors hover:border-ink hover:text-ink",
+        "af press inline-flex items-center gap-2 rounded-[2px] border border-line px-4 py-2.5 text-sm text-muted hover:border-ink hover:text-ink",
         className,
       )}
     >

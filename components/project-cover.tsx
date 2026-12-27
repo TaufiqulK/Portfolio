@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * no image request) until a real screenshot is added via `project.cover`.
  */
 
-type Pattern = "wave" | "packets" | "type" | "rays" | "hash" | "rings" | "chat";
+type Pattern = "wave" | "packets" | "type" | "rays" | "hash" | "rings" | "chat" | "stars";
 
 const PATTERN_BY_SLUG: Record<string, Pattern> = {
   wingman: "wave",
@@ -18,6 +18,7 @@ const PATTERN_BY_SLUG: Record<string, Pattern> = {
   "file-integrity-monitor": "hash",
   "music-api": "rings",
   pigeoncoop: "chat",
+  "devoid-games": "stars",
 };
 const FALLBACK: Pattern[] = ["wave", "packets", "rings", "hash", "rays", "type"];
 
@@ -128,6 +129,30 @@ function Art({ pattern, slug }: { pattern: Pattern; slug: string }) {
               </g>
             );
           })}
+        </>
+      );
+    }
+    case "stars": {
+      // A starfield with Taurus drawn in: the game was "Taurus Trails".
+      const field = Array.from({ length: 70 }, () => ({ x: rand() * 400, y: rand() * 250, r: 0.5 + rand() * 1.1 }));
+      const pts: [number, number][] = [
+        [80, 48], [118, 66], [168, 108], [186, 126], [206, 148], [226, 124], [238, 104], [302, 70], [336, 54],
+      ];
+      const path = "M80 48 L118 66 L168 108 L186 126 L206 148 L226 124 L238 104 L302 70 L336 54";
+      return (
+        <>
+          {field.map((st, i) => (
+            <circle key={i} cx={st.x} cy={st.y} r={st.r} className="fill-faint/50" />
+          ))}
+          <path d={path} fill="none" className="stroke-current" strokeWidth="1" strokeDasharray="3 4" opacity="0.7" />
+          <path d="M206 148 L232 196" fill="none" className="stroke-current" strokeWidth="1" strokeDasharray="3 4" opacity="0.7" />
+          {pts.map(([x, y], i) => (
+            <circle key={i} cx={x} cy={y} r={i === 4 ? 5 : 2.6} className="fill-current" />
+          ))}
+          {[[300, 186], [309, 181], [314, 191], [305, 195], [320, 184], [296, 194]].map(([x, y], i) => (
+            <circle key={`p${i}`} cx={x} cy={y} r="1.7" className="fill-current" opacity="0.8" />
+          ))}
+          <circle cx="232" cy="196" r="2.6" className="fill-current" />
         </>
       );
     }
