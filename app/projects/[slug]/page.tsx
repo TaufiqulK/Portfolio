@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -63,13 +64,19 @@ export default async function CaseStudy({ params }: PageProps<"/projects/[slug]"
           <div className="enter flex flex-wrap gap-3 lg:justify-end" style={{ "--i": 4 } as React.CSSProperties}>
             {project.links.live && (
               <a href={project.links.live} target="_blank" rel="noreferrer" className={btn.primary}>
-                Visit <ArrowUpRight className="size-4" />
+                {project.links.liveLabel ?? "Visit"} <ArrowUpRight className="size-4" />
               </a>
             )}
             {project.links.source && (
               <a href={project.links.source} target="_blank" rel="noreferrer" className={btn.ghost}>
                 <GithubIcon className="size-4" /> Source
               </a>
+            )}
+            {project.links.liveNote && (
+              <p className="flex basis-full gap-2 text-xs leading-relaxed text-faint lg:justify-end lg:text-right">
+                <span className="live-dot mt-1.5 inline-block size-1.5 shrink-0 rounded-full bg-accent lg:order-2" />
+                {project.links.liveNote}
+              </p>
             )}
           </div>
         )}
@@ -114,6 +121,19 @@ export default async function CaseStudy({ params }: PageProps<"/projects/[slug]"
         </CaseBlock>
         <CaseBlock n="03" title="The outcome">
           <p>{cs.outcome}</p>
+          {project.screenshot && (
+            <figure className="mt-8 md:-mx-16">
+              <Image
+                src={project.screenshot.src}
+                alt={project.screenshot.alt}
+                width={project.screenshot.width}
+                height={project.screenshot.height}
+                sizes="(max-width: 900px) 100vw, 900px"
+                className="w-full rounded-[4px] border border-line"
+              />
+              <figcaption className="mt-3 font-serif text-base italic text-muted">{project.screenshot.caption}</figcaption>
+            </figure>
+          )}
         </CaseBlock>
         <CaseBlock n="04" title="What I learned">
           <ul>

@@ -79,6 +79,7 @@ const paletteItems: PaletteItem[] = [
   { id: "copy-email", group: "Actions", label: "Copy email address", hint: site.email, action: "copy-email", keywords: "contact mail" },
   { id: "resume", group: "Actions", label: "Download résumé", hint: "PDF", href: site.resume, external: true, keywords: "cv resume" },
   { id: "theme", group: "Actions", label: "Toggle light / dark", action: "toggle-theme", keywords: "theme dark light mode" },
+  { id: "wingman-live", group: "Actions", label: "Talk to WingMan", hint: "live demo", href: projects.find((p) => p.slug === "wingman")?.links.live, external: true, keywords: "ai voice assistant demo chat live" },
   { id: "play", group: "Actions", label: "Play Debug Run", hint: "a tiny game", href: "/#play", keywords: "game fun play break jump" },
   { id: "flash", group: "Actions", label: "Say cheese", hint: "flash", action: "flash", keywords: "camera photo flash fun secret easter egg" },
   { id: "safelight", group: "Actions", label: "Turn on the safelight", hint: "darkroom", action: "safelight", keywords: "red secret fun photo darkroom easter egg" },

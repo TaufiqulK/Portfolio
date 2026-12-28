@@ -41,6 +41,12 @@ export function ProjectCard({
             <DisciplineTag key={d} id={d} />
           ))}
           <span className="font-serif text-sm italic text-faint">{project.status.toLowerCase()}</span>
+          {project.links.live && (
+            <span className="inline-flex items-center gap-1.5 text-sm text-accent">
+              <span className="live-dot inline-block size-1.5 rounded-full bg-accent" />
+              live
+            </span>
+          )}
         </div>
         <Heading className={cn("display mt-3", lg ? "text-4xl sm:text-5xl" : "text-3xl")}>
           <span className="ruled [background-size:0%_1.5px] group-hover:[background-size:100%_1.5px]">{project.title}</span>

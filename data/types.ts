@@ -31,7 +31,13 @@ export type Project = {
   tech: string[];
   featured?: boolean;
   metrics: Stat[]; // 0–3, real numbers only
-  links: { source?: string; live?: string };
+  links: {
+    source?: string;
+    live?: string;
+    liveLabel?: string; // button text for the live link, default "Visit"
+    liveNote?: string; // a line under the buttons, e.g. when a demo may be offline
+  };
+  screenshot?: { src: string; alt: string; caption: string; width: number; height: number };
   cover?: string; // optional /public path; a generated cover is used otherwise
   caseStudy: {
     problem: string; // paragraph

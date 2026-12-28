@@ -23,10 +23,10 @@ export const pillars: Pillar[] = [
   {
     id: "ai",
     title: "Applied AI",
-    kicker: "Real-time, multimodal",
+    kicker: "Real-time voice",
     body:
-      "Voice and vision systems that respond fast enough to feel natural. I treat latency as part of the product, not an afterthought.",
-    tools: ["LLM pipelines", "Speech-to-text", "Text-to-speech", "Computer vision", "WebRTC"],
+      "Real-time voice systems that respond fast enough to feel natural. I treat latency as part of the product, not an afterthought.",
+    tools: ["Claude API", "Speech-to-text", "Text-to-speech", "Turn detection", "Streaming"],
   },
   {
     id: "security",
@@ -55,8 +55,7 @@ export const pillars: Pillar[] = [
 ];
 
 export const stats: Stat[] = [
-  { value: "~2s", label: "end-to-end voice latency in WingMan" },
-  { value: "30 FPS", label: "real-time vision layer target" },
+  { value: "~1s", label: "for WingMan to answer out loud" },
   { value: "3,000+", label: "employees served by the finance team I supported" },
   { value: "3.65", label: "GPA in Computer Science at MSU" },
 ];
@@ -109,7 +108,7 @@ export const about: {
 export const now: { label: string; value: string }[] = [
   {
     label: "Building",
-    value: "WingMan, adding session memory and a real-time vision layer to a voice-first AI assistant.",
+    value: "WingMan, now live online, and next teaching it to see through the camera.",
   },
   {
     label: "Studying",
