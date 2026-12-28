@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
 import Image from "next/image";
 import { ArrowUpRight, Download } from "lucide-react";
-import { about, principles } from "@/data/profile";
+import { about, principles, now } from "@/data/profile";
 import { experience, certifications } from "@/data/experience";
 import { skillGroups } from "@/data/skills";
 import { site } from "@/data/site";
@@ -64,6 +64,21 @@ export default function AboutPage() {
             </blockquote>
             <figcaption className="mt-5 max-w-[38rem] leading-relaxed text-muted">{about.businessAngle}</figcaption>
           </figure>
+        </div>
+      </section>
+
+      {/* Lately */}
+      <section className="mt-32">
+        <div className="grid gap-10 border-t border-line pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <h2 className="display text-4xl sm:text-5xl">Lately</h2>
+          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {now.map((n) => (
+              <div key={n.label}>
+                <dt className="font-serif text-lg italic text-accent">{n.label}</dt>
+                <dd className="mt-1.5 leading-relaxed text-muted">{n.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

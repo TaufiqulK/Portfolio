@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Download } from "lucide-react";
-import { hero, pillars, stats, credentials, now, closing } from "@/data/profile";
+import { hero, pillars, stats, credentials, closing } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { experience } from "@/data/experience";
 import { shots } from "@/data/lens";
@@ -11,8 +11,9 @@ import { SectionHeading } from "@/components/section-heading";
 import { ProjectCard } from "@/components/project-card";
 import { LocalTime } from "@/components/local-time";
 import { CopyButton } from "@/components/copy-button";
-import { LensFrame } from "@/components/lens-frame";
+import { FilmReel } from "@/components/film-reel";
 import { DISCIPLINES } from "@/lib/disciplines";
+import { DebugRun } from "@/components/debug-run";
 import { btn } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
@@ -95,30 +96,16 @@ export default function Home() {
       </section>
 
       {/* -------------------------------------------- Disciplines index */}
-      <section className="container-page mt-24 sm:mt-32">
-        <SectionHeading
-          title="Five disciplines, one way of working."
-          intro="Engineering is the craft. Security is the discipline. Photography is the eye. Business is where it’s all headed."
-        />
-        <ul className="border-t border-line">
+      <section className="container-page mt-24 sm:mt-28">
+        <h2 className="display max-w-3xl text-4xl sm:text-5xl">Five disciplines, one way of working.</h2>
+        <ul className="mt-10 grid grid-cols-2 border-t border-line sm:grid-cols-3 lg:grid-cols-5">
           {pillars.map((p) => {
             const d = DISCIPLINES[p.id];
             return (
-              <li
-                key={p.id}
-                className="group grid gap-x-10 gap-y-3 border-b border-line py-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:py-10"
-              >
-                <h3 className="display flex items-baseline gap-4 text-[clamp(2.1rem,4.6vw,3.5rem)]">
-                  <span aria-hidden className={cn("relative -top-2 inline-block size-2.5 shrink-0 rounded-full", d.bg)} />
-                  <span className="transition-transform duration-500 ease-out-soft group-hover:translate-x-1.5">
-                    {p.title}
-                  </span>
-                </h3>
-                <div className="md:pt-3">
-                  <p className={cn("font-serif text-xl italic", d.text)}>{p.kicker}</p>
-                  <p className="mt-2 max-w-md leading-relaxed text-muted">{p.body}</p>
-                  <p className="mt-3 text-sm text-faint">{p.tools.join(", ")}</p>
-                </div>
+              <li key={p.id} className="border-b border-line py-6 pr-4 lg:border-b-0">
+                <span aria-hidden className={cn("mb-4 block size-2 rounded-full", d.bg)} />
+                <h3 className="display text-2xl leading-tight">{p.title}</h3>
+                <p className={cn("mt-1.5 font-serif italic", d.text)}>{p.kicker}</p>
               </li>
             );
           })}
@@ -158,18 +145,10 @@ export default function Home() {
         <SectionHeading title="Where I’ve put it to work." action={{ href: "/about", label: "Full story" }} />
         <ol className="border-t border-line">
           {[...work, ...(school ? [school] : [])].map((r) => (
-            <li key={r.org} className="grid gap-3 border-b border-line py-8 md:grid-cols-[12rem_1fr] md:gap-10">
-              <p className="eyebrow pt-2">{r.period}</p>
-              <div className="grid gap-x-10 gap-y-3 lg:grid-cols-[1fr_16rem]">
-                <div>
-                  <h3 className="display text-2xl sm:text-3xl">{r.role}</h3>
-                  <p className="mt-1 text-muted">
-                    {r.org}, {r.location}
-                  </p>
-                  {r.summary && <p className="mt-3 max-w-2xl leading-relaxed text-muted">{r.summary}</p>}
-                </div>
-                {r.tags && <p className="text-sm leading-relaxed text-faint lg:pt-2">{r.tags.join(", ")}</p>}
-              </div>
+            <li key={r.org} className="grid gap-1 border-b border-line py-5 sm:grid-cols-[12rem_1fr_auto] sm:items-baseline sm:gap-8">
+              <p className="eyebrow">{r.period}</p>
+              <h3 className="display text-2xl">{r.role}</h3>
+              <p className="text-sm text-muted">{r.org}</p>
             </li>
           ))}
         </ol>
@@ -180,47 +159,26 @@ export default function Home() {
         <div className="container-page">
           <SectionHeading
             title="Seeing is a skill."
-            intro="Photography and film sharpen the same instincts I use in product work: what belongs in the frame, and what to cut."
             action={{ href: "/lens", label: "Open the contact sheet" }}
           />
         </div>
-        <div className="container-page">
-          <div className="-mx-[clamp(1.25rem,4vw,2.5rem)] overflow-x-auto overscroll-x-contain px-[clamp(1.25rem,4vw,2.5rem)] [scrollbar-width:none]">
-            <div className="film-strip flex w-max gap-3 rounded-[4px] px-3 py-6 sm:w-full">
-              {shots.slice(0, 5).map((s, i) => (
-                <LensFrame
-                  key={s.src ?? i}
-                  shot={{ ...s, title: "", caption: "" }}
-                  index={i}
-                  aspect="aspect-[3/2]"
-                  sizes="(max-width: 640px) 60vw, 20vw"
-                  className="w-[60vw] shrink-0 sm:w-auto sm:flex-1"
-                />
-              ))}
-            </div>
-          </div>
-        </div>
+        <FilmReel shots={shots} />
       </section>
 
-      {/* -------------------------------------------------------- Lately */}
-      <section className="container-page mt-28 sm:mt-36">
-        <div className="grid gap-10 border-t border-line pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <h2 className="display text-4xl sm:text-5xl">Lately</h2>
-          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-            {now.map((n) => (
-              <div key={n.label}>
-                <dt className="font-serif text-lg italic text-accent">{n.label}</dt>
-                <dd className="mt-1.5 leading-relaxed text-muted">{n.value}</dd>
-              </div>
-            ))}
-          </dl>
+      {/* --------------------------------------------------------- Play */}
+      <section id="play" className="container-page mt-28 scroll-mt-28 sm:mt-36">
+        <div className="grid gap-10 border-t border-line pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <div>
+            <h2 className="display text-4xl sm:text-5xl">Take a break.</h2>
+            <p className="mt-4 max-w-xs leading-relaxed text-muted">Every project has bugs. Here, you get to jump them.</p>
+          </div>
+          <DebugRun />
         </div>
       </section>
 
       {/* ------------------------------------------------------ Closing */}
       <section className="container-page mt-32 sm:mt-40">
         <h2 className="display max-w-4xl text-[clamp(2.6rem,7vw,5.5rem)]">{closing.headline}</h2>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{closing.body}</p>
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a
             href={`mailto:${site.email}`}

@@ -25,6 +25,9 @@ export const site = {
     github: "https://github.com/TaufiqulK",
     // TODO: paste your LinkedIn profile URL
     linkedin: "https://www.linkedin.com/",
+    instagram: "https://www.instagram.com/someguywithacam/",
+    youtube: "https://www.youtube.com/@cynicalcloud/videos",
+    filmPortfolio: "https://taufiqulabrarkhan.weebly.com/college-projects.html",
   },
 } as const;
 

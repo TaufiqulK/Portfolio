@@ -70,4 +70,16 @@ export type Shot = {
   kind: "photo" | "film";
   aspect: "landscape" | "portrait" | "square";
   meta?: string; // e.g. "35mm · f/1.8 · 1/250"
+  alt?: string; // describes the image for screen readers
+  series?: string; // id of the series it belongs to
+};
+
+export type Film = {
+  title: string;
+  kind: string; // "Short film", "Music video", …
+  year?: number;
+  note: string; // one line on what it is
+  youtube?: string; // video id, played in place
+  href?: string; // or a link out, for films hosted elsewhere
+  advisory?: string; // content note shown before playing
 };

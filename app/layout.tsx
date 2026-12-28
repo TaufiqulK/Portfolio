@@ -3,6 +3,7 @@ import { Geist, Newsreader } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { EasterEggs } from "@/components/easter-eggs";
 import { CommandPalette, type PaletteItem } from "@/components/command-palette";
 import { nav, site } from "@/data/site";
 import { projects } from "@/data/projects";
@@ -78,8 +79,12 @@ const paletteItems: PaletteItem[] = [
   { id: "copy-email", group: "Actions", label: "Copy email address", hint: site.email, action: "copy-email", keywords: "contact mail" },
   { id: "resume", group: "Actions", label: "Download résumé", hint: "PDF", href: site.resume, external: true, keywords: "cv resume" },
   { id: "theme", group: "Actions", label: "Toggle light / dark", action: "toggle-theme", keywords: "theme dark light mode" },
+  { id: "play", group: "Actions", label: "Play Debug Run", hint: "a tiny game", href: "/#play", keywords: "game fun play break jump" },
+  { id: "safelight", group: "Actions", label: "Turn on the safelight", hint: "darkroom", action: "safelight", keywords: "red secret fun photo darkroom easter egg" },
   { id: "github", group: "Elsewhere", label: "GitHub", hint: "TaufiqulK", href: site.socials.github, external: true },
   { id: "linkedin", group: "Elsewhere", label: "LinkedIn", href: site.socials.linkedin, external: true },
+  { id: "instagram", group: "Elsewhere", label: "Instagram", hint: "someguywithacam", href: site.socials.instagram, external: true, keywords: "photos photography" },
+  { id: "youtube", group: "Elsewhere", label: "YouTube", hint: "films", href: site.socials.youtube, external: true, keywords: "film video short" },
 ];
 
 const personJsonLd = {
@@ -92,7 +97,7 @@ const personJsonLd = {
   alumniOf: { "@type": "CollegeOrUniversity", name: "Michigan State University" },
   address: { "@type": "PostalAddress", addressLocality: "East Lansing", addressRegion: "MI", addressCountry: "US" },
   knowsAbout: ["Software Engineering", "Artificial Intelligence", "Cybersecurity", "Photography", "Marketing"],
-  sameAs: [site.socials.github, site.socials.linkedin],
+  sameAs: [site.socials.github, site.socials.linkedin, site.socials.instagram, site.socials.youtube],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -116,6 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <SiteFooter />
           <CommandPalette items={paletteItems} email={site.email} />
+          <EasterEggs email={site.email} />
         </ThemeProvider>
         <script
           type="application/ld+json"

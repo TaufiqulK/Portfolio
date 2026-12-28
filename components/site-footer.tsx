@@ -56,6 +56,16 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
+              <a href={site.socials.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-muted hover:text-ink">
+                Instagram <ArrowUpRight className="size-3" />
+              </a>
+            </li>
+            <li>
+              <a href={site.socials.youtube} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-muted hover:text-ink">
+                YouTube <ArrowUpRight className="size-3" />
+              </a>
+            </li>
+            <li>
               <a href={site.resume} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-muted hover:text-ink">
                 Résumé (PDF) <ArrowUpRight className="size-3" />
               </a>

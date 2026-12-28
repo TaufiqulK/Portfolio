@@ -273,6 +273,22 @@
   background-size: 100% 1px;
 }
 
+/* Darkroom safelight easter egg: a red wash multiplied over the page. */
+.safelight {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: oklch(0.6 0.23 28);
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.safelight[data-on="true"] {
+  opacity: 1;
+  transition-duration: 0.5s;
+}
+
 @utility hairline {
   border-color: var(--line);
 }
@@ -286,6 +302,28 @@
     oklch(0.1 0.01 215);
   padding-top: 1.75rem;
   padding-bottom: 1.75rem;
+}
+
+/* Film reel: winds past on its own, stops when you look closer. */
+.reel-track {
+  animation: reel 80s linear infinite;
+}
+/* Keeps winding under the pointer; keyboard focus stops it. */
+.reel:focus-visible .reel-track {
+  animation-play-state: paused;
+}
+@keyframes reel {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-track {
+    animation: none;
+  }
+  .reel {
+    overflow-x: auto;
+  }
 }
 
 /* Prose for case studies */

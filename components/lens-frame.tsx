@@ -32,7 +32,7 @@ export function LensFrame({
         {shot.src && (
           <Image
             src={shot.src}
-            alt={shot.title || "Photograph"}
+            alt={shot.alt || shot.title || "Photograph"}
             fill
             sizes={sizes}
             loading={eager ? "eager" : "lazy"}
