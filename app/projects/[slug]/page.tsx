@@ -122,7 +122,7 @@ export default async function CaseStudy({ params }: PageProps<"/projects/[slug]"
         <CaseBlock n="03" title="The outcome">
           <p>{cs.outcome}</p>
           {project.screenshot && (
-            <figure className="mt-8 md:-mx-16">
+            <figure className="mt-8 lg:-mx-16">
               <Image
                 src={project.screenshot.src}
                 alt={project.screenshot.alt}
