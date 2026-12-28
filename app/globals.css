@@ -216,6 +216,7 @@
 .af:has(input:checked)::after,
 .af:has(input:focus-visible)::after,
 .af[aria-current="page"]::after,
+.af:has(> button:focus-visible)::after,
 :where(.af-group):focus-visible .af::after {
   opacity: 1;
   inset: calc(var(--af-gap) * -1);
@@ -273,6 +274,76 @@
   background-size: 100% 1px;
 }
 
+html:has(dialog.poster-dialog[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.poster-dialog[open] {
+    animation: rise 0.35s var(--ease-out-soft);
+  }
+}
+
+/* Lens lightbox: the print develops, the grease pencil marks it, the notes surface. */
+.grease path {
+  fill: none;
+  stroke: oklch(0.68 0.2 28);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .darkroom .develop {
+    animation: develop 1.6s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+  }
+  .darkroom .grease path {
+    stroke-dasharray: 330;
+    stroke-dashoffset: 330;
+    animation: draw 0.7s 0.9s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+  }
+  .darkroom .scribble {
+    animation: scribble 0.5s 1.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+  .darkroom .surface {
+    animation: surface 0.8s var(--d, 0.6s) var(--ease-out-soft) both;
+  }
+}
+.darkroom .scribble {
+  display: inline-block;
+  rotate: -7deg;
+}
+@keyframes develop {
+  0% {
+    opacity: 0;
+    filter: brightness(2.4) contrast(0.25) sepia(0.7) saturate(0.3) blur(3px);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes scribble {
+  from {
+    opacity: 0;
+    scale: 0.6;
+    rotate: -18deg;
+  }
+}
+@keyframes surface {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 6px;
+  }
+}
+
 /* Darkroom safelight easter egg: a red wash multiplied over the page. */
 .safelight {
   position: fixed;
@@ -287,6 +358,38 @@
 .safelight[data-on="true"] {
   opacity: 1;
   transition-duration: 0.5s;
+}
+
+/* "cheese": one camera flash. */
+.camera-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  pointer-events: none;
+  background: white;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .camera-flash {
+    animation: flash 0.9s ease-out;
+  }
+}
+@keyframes flash {
+  0% { opacity: 0; }
+  6% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+/* The safelight bulb hidden on /lens. */
+.bulb {
+  background: oklch(0.55 0.2 28);
+  opacity: 0.35;
+  transition: opacity 0.4s ease, box-shadow 0.4s ease;
+}
+.bulb:hover,
+.bulb:focus-visible {
+  opacity: 1;
+  box-shadow: 0 0 10px 3px oklch(0.62 0.23 28 / 0.6);
 }
 
 @utility hairline {

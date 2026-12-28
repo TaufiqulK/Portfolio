@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/meta";
-import { films, lensIntro, series, shots, writing } from "@/data/lens";
+import { films, lensIntro, poster, series, shots, writing } from "@/data/lens";
 import { site } from "@/data/site";
-import { LensFrame } from "@/components/lens-frame";
+import { LensGallery } from "@/components/lens-gallery";
 import { FilmPlayer } from "@/components/film-player";
+import { PosterViewer } from "@/components/poster-viewer";
+import { SafelightBulb } from "@/components/safelight-bulb";
 
 export const metadata: Metadata = pageMeta(
   "Lens",
@@ -12,7 +14,6 @@ export const metadata: Metadata = pageMeta(
 );
 
 export default function LensPage() {
-  let frame = 0;
   return (
     <section className="container-page">
       <header className="grid gap-6 pb-16 pt-6 md:grid-cols-[1fr_22rem] md:items-end">
@@ -33,34 +34,8 @@ export default function LensPage() {
         </div>
       </header>
 
-      {/* Each series is a contact sheet: prints in columns, with edge numbers that run on. */}
-      {series.map((s, si) => (
-        <section key={s.id} aria-labelledby={`series-${s.id}`} className={si ? "mt-24" : ""}>
-          <div className="mb-10 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t border-line pt-6">
-            <h2 id={`series-${s.id}`} className="display text-3xl sm:text-4xl">
-              {s.title}
-            </h2>
-            <p className="font-serif italic text-muted">{s.note}</p>
-          </div>
-          <div className="columns-1 gap-8 sm:columns-2 lg:columns-3">
-            {shots
-              .filter((shot) => shot.series === s.id)
-              .map((shot) => {
-                const i = frame++;
-                return (
-                  <LensFrame
-                    key={shot.src}
-                    shot={shot}
-                    index={i}
-                    eager={i < 3}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="mb-10 break-inside-avoid"
-                  />
-                );
-              })}
-          </div>
-        </section>
-      ))}
+      {/* Each series is a contact sheet; any print opens full size. */}
+      <LensGallery series={series} shots={shots} />
 
       {/* Films */}
       <section id="films" aria-labelledby="films-title" className="mt-24 scroll-mt-28">
@@ -98,29 +73,44 @@ export default function LensPage() {
         </div>
       </section>
 
-      {/* Writing and sound */}
+      {/* Poster, writing and sound */}
       <section aria-labelledby="writing-title" className="mt-24">
-        <div className="grid gap-8 border-t border-line pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <h2 id="writing-title" className="display text-3xl sm:text-4xl">
-            On the page
-          </h2>
-          <ul>
-            {writing.map((w) => (
-              <li key={w.title} className="border-b border-line first:border-t">
-                <a
-                  href={w.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-baseline justify-between gap-6 py-4"
-                >
-                  <span className="ruled font-serif text-xl">{w.title}</span>
-                  <span className="text-sm text-faint">{w.kind}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+        <div className="grid gap-12 border-t border-line pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <figure>
+            <h2 className="display text-3xl sm:text-4xl">Poster</h2>
+            <PosterViewer poster={poster} />
+            <figcaption className="mt-4 max-w-[20rem]">
+              <p className="font-serif text-lg italic">{poster.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{poster.note}</p>
+            </figcaption>
+          </figure>
+          <div>
+            <h2 id="writing-title" className="display text-3xl sm:text-4xl">
+              On the page
+            </h2>
+            <ul className="mt-6">
+              {writing.map((w) => (
+                <li key={w.title} className="border-b border-line first:border-t">
+                  <a
+                    href={w.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-baseline justify-between gap-6 py-4"
+                  >
+                    <span className="ruled font-serif text-xl">{w.title}</span>
+                    <span className="text-sm text-faint">{w.kind}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
+
+      {/* Not everyone finds the Konami code. */}
+      <div className="mt-20 flex justify-end pr-[7%]">
+        <SafelightBulb />
+      </div>
     </section>
   );
 }

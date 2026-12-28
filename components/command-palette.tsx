@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, CornerDownLeft, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { turnOnSafelight } from "@/components/easter-eggs";
+import { sayCheese, turnOnSafelight } from "@/components/easter-eggs";
 
 export type PaletteItem = {
   id: string;
@@ -14,7 +14,7 @@ export type PaletteItem = {
   hint?: string;
   href?: string;
   external?: boolean;
-  action?: "copy-email" | "toggle-theme" | "safelight";
+  action?: "copy-email" | "toggle-theme" | "safelight" | "flash";
   keywords?: string;
 };
 
@@ -91,6 +91,11 @@ export function CommandPalette({ items, email }: { items: PaletteItem[]; email: 
       } catch {
         window.location.href = `mailto:${email}`;
       }
+      return;
+    }
+    if (item.action === "flash") {
+      close();
+      sayCheese();
       return;
     }
     if (item.action === "safelight") {

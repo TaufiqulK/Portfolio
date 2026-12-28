@@ -57,7 +57,13 @@ export function FilmPlayer({ film }: { film: Film & { youtube: string } }) {
         <span className="absolute inset-0 grid place-content-center bg-black/55 p-6 text-center text-white">
           <span className="font-serif text-xl italic">Content note</span>
           <span className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-white/85">{film.advisory}</span>
-          <span className="mt-3 text-xs text-white/70">Click to show the film</span>
+          <span className="mx-auto mt-5 inline-flex items-center gap-2 rounded-[2px] border border-white/80 px-5 py-2.5 text-[15px] font-medium text-white transition-colors group-hover/film:bg-white group-hover/film:text-black">
+            <svg viewBox="0 0 16 16" className="size-4" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8s-2.4 4.5-6.5 4.5S1.5 8 1.5 8z" />
+              <circle cx="8" cy="8" r="2" />
+            </svg>
+            Show the film
+          </span>
         </span>
       )}
     </button>

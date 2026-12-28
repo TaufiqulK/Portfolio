@@ -80,6 +80,7 @@ const paletteItems: PaletteItem[] = [
   { id: "resume", group: "Actions", label: "Download résumé", hint: "PDF", href: site.resume, external: true, keywords: "cv resume" },
   { id: "theme", group: "Actions", label: "Toggle light / dark", action: "toggle-theme", keywords: "theme dark light mode" },
   { id: "play", group: "Actions", label: "Play Debug Run", hint: "a tiny game", href: "/#play", keywords: "game fun play break jump" },
+  { id: "flash", group: "Actions", label: "Say cheese", hint: "flash", action: "flash", keywords: "camera photo flash fun secret easter egg" },
   { id: "safelight", group: "Actions", label: "Turn on the safelight", hint: "darkroom", action: "safelight", keywords: "red secret fun photo darkroom easter egg" },
   { id: "github", group: "Elsewhere", label: "GitHub", hint: "TaufiqulK", href: site.socials.github, external: true },
   { id: "linkedin", group: "Elsewhere", label: "LinkedIn", href: site.socials.linkedin, external: true },

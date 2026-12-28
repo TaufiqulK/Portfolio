@@ -72,6 +72,8 @@ export type Shot = {
   meta?: string; // e.g. "35mm · f/1.8 · 1/250"
   alt?: string; // describes the image for screen readers
   series?: string; // id of the series it belongs to
+  /** Shown only when the print is opened: the darkroom notes. */
+  note?: { title: string; body: string; mark: string };
 };
 
 export type Film = {
